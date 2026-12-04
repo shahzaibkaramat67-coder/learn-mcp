@@ -1,0 +1,119 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Authorize Application - Learn MCP</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f5;
+      display: grid;
+      place-items: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 20px;
+    }
+
+    main {
+      background: white;
+      padding: 2rem;
+      border-radius: 12px;
+      width: min(420px, 100%);
+      box-shadow: 0 4px 20px #0001;
+    }
+
+    h1 { color: #18181b; }
+
+    p { color: #52525b; line-height: 1.6; }
+
+    button {
+      width: 100%;
+      padding: 13px;
+      margin-top: 12px;
+      border: 0;
+      border-radius: 6px;
+      font-size: 15px;
+      cursor: pointer;
+    }
+
+    button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    #approve {
+      background: #4f46e5;
+      color: white;
+    }
+
+    #deny {
+      background: #e5e7eb;
+      color: #111827;
+    }
+
+    #message {
+      color: #b91c1c;
+      overflow-wrap: anywhere;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Authorize application</h1>
+
+    <p>
+      An application is requesting permission to access your
+      Learn MCP account and authorized notes.
+    </p>
+
+    <p>
+      Only approve if you trust the application and want to
+      grant the requested access.
+    </p>
+
+    <button id="approve" type="button">Approve access</button>
+    <button id="deny" type="button">Deny access</button>
+
+    <p id="message" role="alert"></p>
+  </main>
+
+  <script type="module">
+    import { authClient } from "./auth-client.js";
+
+    const approveButton = document.querySelector("#approve");
+    const denyButton = document.querySelector("#deny");
+    const message = document.querySelector("#message");
+
+    async function submitConsent(accept) {
+      message.textContent = "";
+      approveButton.disabled = true;
+      denyButton.disabled = true;
+
+      try {
+        const result = await authClient.oauth2.consent({ accept });
+
+        if (result.error) {
+          message.textContent =
+            result.error.message || "Unable to process consent.";
+
+          approveButton.disabled = false;
+          denyButton.disabled = false;
+        }
+      } catch (error) {
+        message.textContent =
+          error.message || "Something went wrong. Please try again.";
+
+        approveButton.disabled = false;
+        denyButton.disabled = false;
+      }
+    }
+
+    approveButton.addEventListener("click", () => submitConsent(true));
+    denyButton.addEventListener("click", () => submitConsent(false));
+  </script>
+</body>
+</html>

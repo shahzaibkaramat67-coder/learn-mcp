@@ -267,7 +267,21 @@ function createServer(
           content: [
             {
               type: "text" as const,
-              text: `Found ${output.count} note(s).`,
+              text: [
+                `Found ${output.count} note(s).`,
+                `Has more: ${output.hasMore}`,
+                "",
+                ...output.notes.map((note, index) =>
+                  [
+                    `${index + 1}. ${note.title}`,
+                    `ID: ${note.id}`,
+                    `Tags: ${note.tags.join(", ") || "none"}`,
+                    `Created: ${note.createdAt}`,
+                    `Updated: ${note.updatedAt}`,
+                    `Content: ${note.content}`,
+                  ].join("\n"),
+                ),
+              ].join("\n\n"),
             },
           ],
           structuredContent: output,
@@ -478,7 +492,18 @@ function createServer(
           content: [
             {
               type: "text" as const,
-              text: `Found ${result.results.length} company member(s).`,
+              text: [
+                `Found ${result.results.length} company member(s).`,
+                "",
+                ...result.results.map((member, index) =>
+                  [
+                    `${index + 1}. ${member.name}`,
+                    `Email: ${member.email}`,
+                    `ID: ${member.id}`,
+                    `Role: ${member.role}`,
+                  ].join("\n"),
+                ),
+              ].join("\n\n"),
             },
           ],
           structuredContent: {
@@ -544,17 +569,15 @@ export default {
 
     // Serve login, consent, organization selection, and browser client files.
     const assetRoutes: Record<string, string> = {
-  "/login": "/login.html",
-  "/login.html": "/login.html",
-
-  "/consent": "/consent.html",
-  "/consent.html": "/consent.html",
-
-  "/select-organization": "/select-organization.html",
-  "/select-organization.html": "/select-organization.html",
-
-  "/auth-client.js": "/auth-client.js",
-};
+      "/login": "/login.html",
+      "/login.html": "/login.html",
+      "/consent": "/consent.html",
+      "/consent.html": "/consent.html",
+      "/select-organization": "/select-organization.html",
+      "/select-organization.html": "/select-organization.html",
+      "/auth-client.js": "/auth-client.js",
+      "/sso-admin": "/sso-admin.html",
+    };
 
     const assetPath = assetRoutes[url.pathname];
 
@@ -648,8 +671,6 @@ export default {
             )
             .bind(userId, orgId)
             .first<{ role: string }>();
-
-
 
           if (
             !membership ||

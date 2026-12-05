@@ -1925,9 +1925,28 @@ var oauthProviderClient = () => {
   };
 };
 
+// node_modules/@better-auth/sso/dist/version-D9boTMfY.mjs
+var PACKAGE_VERSION2 = "1.7.29";
+
+// node_modules/@better-auth/sso/dist/client.mjs
+var ssoClient = (options) => {
+  return {
+    id: "sso-client",
+    version: PACKAGE_VERSION2,
+    $InferServerPlugin: {},
+    pathMethods: {
+      "/sso/providers": "GET",
+      "/sso/get-provider": "GET"
+    }
+  };
+};
+
 // src/client/auth-client.ts
 var authClient = createAuthClient({
-  plugins: [oauthProviderClient()]
+  plugins: [
+    oauthProviderClient(),
+    ssoClient()
+  ]
 });
 export {
   authClient

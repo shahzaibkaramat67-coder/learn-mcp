@@ -3,6 +3,7 @@ import { betterAuth } from "better-auth";
 import { createAuthMiddleware } from "better-auth/api";
 import { jwt, organization } from "better-auth/plugins";
 import { mcp } from "@better-auth/mcp";
+import { sso } from "@better-auth/sso";
 
 interface AuthEnv {
   learn_mcp_step_04_auth: D1Database;
@@ -15,6 +16,7 @@ export function getMcpResource(env: AuthEnv): string {
 }
 
 export function createAuth(env: AuthEnv) {
+  // The auth reference is used by the after-hook after initialization.
   let auth: any;
 
   auth = betterAuth({
@@ -22,40 +24,23 @@ export function createAuth(env: AuthEnv) {
     secret: env.BETTER_AUTH_SECRET,
     baseURL: env.BETTER_AUTH_URL,
 
-//    emailAndPassword: {
-//   enabled: true,
-//    sendOnSignIn: true,
-//   requireEmailVerification: true,
-// },
+    emailAndPassword: {
+      enabled: true,
+      requireEmailVerification: false,
+    },
 
-// emailVerification: {
-//   sendOnSignUp: true,
-//   autoSignInAfterVerification: true,
-
-//   sendVerificationEmail: async ({ user, url }) => {
-//     console.log("==================================");
-//     console.log("EMAIL VERIFICATION REQUIRED");
-//     console.log("User:", user.email);
-//     console.log("Verification URL:", url);
-//     console.log("==================================");
-//   },
-// },
-
-// jgjhljfcvyxjrtx
-emailAndPassword: {
-  enabled: true,
-  requireEmailVerification: false,
-},
     disabledPaths: ["/token"],
 
     hooks: {
       after: createAuthMiddleware(async (ctx) => {
         const newSession = ctx.context.newSession;
+
         if (!newSession) return;
 
         const user = newSession.user;
         let organizationId: string | null = null;
 
+        // Create a personal company when a user signs up.
         if (ctx.path === "/sign-up/email") {
           const company = await auth.api.createOrganization({
             body: {
@@ -66,10 +51,17 @@ emailAndPassword: {
           });
 
           organizationId = company.id;
-        } else if (ctx.path === "/sign-in/email") {
+        }
+
+        // Restore the user's organization after email sign-in.
+        if (ctx.path === "/sign-in/email") {
           const membership = await env.learn_mcp_step_04_auth
             .prepare(
-              "SELECT organizationId FROM member WHERE userId = ? ORDER BY createdAt LIMIT 1",
+              `SELECT organizationId
+               FROM member
+               WHERE userId = ?
+               ORDER BY createdAt
+               LIMIT 1`,
             )
             .bind(user.id)
             .first<{ organizationId: string }>();
@@ -77,10 +69,13 @@ emailAndPassword: {
           organizationId = membership?.organizationId ?? null;
         }
 
+        // Set the active organization on the new session.
         if (organizationId) {
           await env.learn_mcp_step_04_auth
             .prepare(
-              "UPDATE session SET activeOrganizationId = ? WHERE token = ?",
+              `UPDATE session
+               SET activeOrganizationId = ?
+               WHERE token = ?`,
             )
             .bind(organizationId, newSession.session.token)
             .run();
@@ -97,21 +92,18 @@ emailAndPassword: {
         loginPage: "/login",
         consentPage: "/consent",
         resource: getMcpResource(env),
-             allowDynamicClientRegistration: true,
-  allowUnauthenticatedClientRegistration: true,
-  clientRegistrationDefaultApplicationType: "infer",
 
-    clientRegistrationDefaultScopes: [
-    "openid",
-    "profile",
-    "email",
-    "offline_access",
-    "mcp:tools",
-  ],
-        customAccessTokenClaims: ({ referenceId }) => ({
-          orgId: referenceId,
-        }),
-        refreshTokenReuseInterval: 0,
+        allowDynamicClientRegistration: true,
+        allowUnauthenticatedClientRegistration: true,
+        clientRegistrationDefaultApplicationType: "infer",
+
+        clientRegistrationDefaultScopes: [
+          "openid",
+          "profile",
+          "email",
+          "offline_access",
+          "mcp:tools",
+        ],
 
         scopes: [
           "openid",
@@ -120,10 +112,19 @@ emailAndPassword: {
           "offline_access",
           "mcp:tools",
         ],
+
+        customAccessTokenClaims: ({ referenceId }) => ({
+          orgId: referenceId,
+        }),
+
+        refreshTokenReuseInterval: 0,
+
         postLogin: {
           page: "/select-organization",
+
           shouldRedirect: ({ session }) =>
             !session.activeOrganizationId,
+
           consentReferenceId: ({ session }) =>
             session.activeOrganizationId as string | undefined,
         },
@@ -132,6 +133,9 @@ emailAndPassword: {
       organization({
         creatorRole: "admin",
       }),
+
+      // Supports company identity providers through OIDC and SAML.
+      sso(),
     ],
   });
 

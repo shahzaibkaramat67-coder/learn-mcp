@@ -1,0 +1,34 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "learn-mcp-step-05",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-02",
+  "compatibility_flags": ["nodejs_compat"],
+
+  "vars": {
+    "BETTER_AUTH_URL": "https://learn-mcp-step-05.shahzaibkaramat67.workers.dev"
+  },
+
+  "assets": {
+    "directory": "./public/",
+    "binding": "ASSETS",
+    "run_worker_first": true
+  },
+
+  "kv_namespaces": [
+    {
+      "binding": "NOTES",
+      "id": "e279155e29624618803c63eba8de48ba",
+      "remote": true
+    }
+  ],
+
+  "d1_databases": [
+    {
+      "binding": "learn_mcp_step_04_auth",
+      "database_name": "learn-mcp-step-04-auth",
+      "database_id": "86d2ac95-832a-4690-8414-29d628445c6e",
+      "remote": true
+    }
+  ]
+}

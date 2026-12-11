@@ -6,6 +6,7 @@ coverage/
 
 # Cloudflare Wrangler local state
 .wrangler/
+worker-configuration.d.ts
 
 # Secrets: never commit these (your fork is public)
 .dev.vars
@@ -17,3 +18,6 @@ coverage/
 
 # OS and editor clutter
 .DS_Store
+
+# Local-only PostgreSQL test configuration
+wrangler.local.jsonc

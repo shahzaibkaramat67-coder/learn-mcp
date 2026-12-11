@@ -1,0 +1,36 @@
+{
+  "name": "step-07-multi-tenancy",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "wrangler types && tsc",
+    "test:unit": "vitest run --config vitest.unit.config.ts",
+    "test": "node test/run-vitest.mjs",
+    "db:migrate": "node --env-file=.dev.vars db/migrate.mjs",
+    "test:tenancy": "node --env-file=.dev.vars --test ./tests/tenancy/rls.integration.mjs",
+    "test:tenancy:enterprise": "node --env-file=.dev.vars --test ./tests/tenancy/enterprise-settings.integration.mjs",
+    "db:migrate:enterprise": "node --env-file=.dev.vars db/migrate.mjs --enterprise",
+    "enterprise:assign": "node --env-file=.dev.vars db/assign-enterprise-tenant.mjs"
+  },
+  "devDependencies": {
+    "@cloudflare/vitest-plugin": "^1.10.2",
+    "@modelcontextprotocol/client": "^2.4.0",
+    "@types/node": "^26.6.11",
+    "typescript": "^7.0.2",
+    "vitest": "^4.1.12",
+    "wrangler": "^4.170.0"
+  },
+  "dependencies": {
+    "@better-auth/cimd": "^1.7.29",
+    "@better-auth/mcp": "^1.7.29",
+    "@better-auth/oauth-provider": "^1.7.29",
+    "@better-auth/sso": "^1.7.29",
+    "@modelcontextprotocol/server": "^2.4.0",
+    "@neondatabase/serverless": "^1.2.2",
+    "agents": "^0.34.1",
+    "better-auth": "^1.7.29",
+    "postgres": "^4.2.0",
+    "zod": "^4.6.7"
+  }
+}

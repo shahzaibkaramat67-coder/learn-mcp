@@ -1,0 +1,16 @@
+﻿# Copy this file to .dev.vars and replace placeholders with local values.
+# Never commit .dev.vars or put real credentials in this example.
+
+# Better Auth
+BETTER_AUTH_SECRET="replace-with-a-long-random-secret"
+BETTER_AUTH_URL="http://localhost:8787"
+APPLICATION_URL="http://localhost:8787"
+MCP_RESOURCE_URL="http://localhost:8787/mcp"
+
+# Shared database
+DATABASE_URL="postgresql://USER:PASSWORD@HOST:5432/DATABASE"
+ADMIN_DATABASE_URL="postgresql://ADMIN_USER:PASSWORD@HOST:5432/DATABASE"
+
+# Enterprise database
+ENTERPRISE_DATABASE_URL="postgresql://USER:PASSWORD@HOST:5432/ENTERPRISE_DATABASE"
+ENTERPRISE_ADMIN_DATABASE_URL="postgresql://ADMIN_USER:PASSWORD@HOST:5432/ENTERPRISE_DATABASE"

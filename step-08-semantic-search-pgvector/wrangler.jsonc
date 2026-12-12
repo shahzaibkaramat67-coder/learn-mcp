@@ -1,0 +1,46 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "learn-mcp-step-08",
+	"main": "src/index.ts",
+	"compatibility_date": "2026-12-02",
+	"vars": {
+		"BETTER_AUTH_URL": "https://learn-mcp-step-08.shahzaibkaramat67.workers.dev",
+		"APPLICATION_URL": "https://learn-mcp-step-08.shahzaibkaramat67.workers.dev",
+		"MCP_RESOURCE_URL": "https://learn-mcp-step-08.shahzaibkaramat67.workers.dev/mcp",
+		"POLICY_SIMILARITY_THRESHOLD": "0.65"
+	},
+	"assets": {
+		"directory": "./public/",
+		"binding": "ASSETS",
+		"run_worker_first": true
+	},
+	"ai": {
+		"binding": "AI"
+	},
+	"kv_namespaces": [
+    {
+        "binding": "NOTES",
+        "id": "c7199d2034a446d9b44fb135cb856d58",
+        "remote": true
+    }
+],
+	"d1_databases": [
+		{
+			"binding": "STEP_08_AUTH_DB",
+			"database_name": "learn-mcp-step-08-auth",
+			"database_id": "30305ff6-3a6f-464d-ac8e-5131e6e9cadb",
+			"migrations_dir": "./migrations",
+			"remote": false
+		}
+	],
+	"hyperdrive": [
+		{
+			"binding": "HYPERDRIVE",
+			"id": "003802b5f056490fad598e75dc7f9fcd"
+		},
+		{
+			"binding": "HYPERDRIVE_ENTERPRISE",
+			"id": "7bd4a9199b354cbdb529c780a2e10f8e"
+		}
+	]
+}

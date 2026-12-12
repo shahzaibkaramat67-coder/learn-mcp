@@ -1,0 +1,17 @@
+# Copy this file to .dev.vars and replace each placeholder locally.
+# Never commit .dev.vars or put real credentials in this example file.
+
+BETTER_AUTH_SECRET=replace-with-a-random-secret
+BETTER_AUTH_URL=http://localhost:8790
+APPLICATION_URL=http://localhost:8790
+MCP_RESOURCE_URL=http://localhost:8790
+
+DATABASE_URL=postgresql://USER:PASSWORD@HOST/DATABASE
+ADMIN_DATABASE_URL=postgresql://USER:PASSWORD@HOST/DATABASE
+
+ENTERPRISE_DATABASE_URL=postgresql://USER:PASSWORD@HOST/DATABASE
+ENTERPRISE_ADMIN_DATABASE_URL=postgresql://USER:PASSWORD@HOST/DATABASE
+
+AUTH_MIGRATION_DIAGNOSTIC_SECRET=replace-with-a-random-secret
+AUTH_MIGRATION_EXECUTION_SECRET=replace-with-a-random-secret
+TENANT_RECONCILIATION_SECRET=replace-with-a-random-secret

@@ -1,0 +1,28 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "learn-mcp-step-08-tests",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-02",
+  "assets": {
+    "directory": "./public/",
+    "binding": "ASSETS",
+    "run_worker_first": true
+  },
+  "vars": {
+    "STEP_08_TEST_EMBEDDER": "1",
+    "BETTER_AUTH_SECRET": "local-test-secret-only-not-for-production",
+    "AUTH_MIGRATION_DIAGNOSTIC_SECRET": "local-test-migration-secret",
+    "AUTH_MIGRATION_EXECUTION_SECRET": "local-test-execution-secret",
+    "BETTER_AUTH_URL": "http://127.0.0.1:8787",
+    "APPLICATION_URL": "http://127.0.0.1:8787",
+    "MCP_RESOURCE_URL": "http://127.0.0.1:8787/mcp"
+  },
+  "d1_databases": [
+    {
+      "binding": "STEP_08_AUTH_DB",
+      "database_name": "learn-mcp-step-08-test-auth",
+      "database_id": "00000000-0000-4000-8000-000000000070",
+      "remote": false
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Accept Company Invitation - Learn MCP</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f5;
+      display: grid;
+      place-items: center;
+      min-height: 100vh;
+      margin: 0;
+    }
+    main {
+      background: white;
+      padding: 2rem;
+      border-radius: 12px;
+      width: min(420px, calc(100% - 64px));
+      box-shadow: 0 4px 20px #0001;
+    }
+    button {
+      width: 100%;
+      padding: 12px;
+      border: 0;
+      border-radius: 6px;
+      background: #4f46e5;
+      color: white;
+      cursor: pointer;
+    }
+    #message { overflow-wrap: anywhere; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Accept company invitation</h1>
+    <p>Sign in, then accept this invitation.</p>
+    <button id="accept" type="button">Accept Invitation</button>
+    <p id="message" role="status"></p>
+  </main>
+  <script type="module">
+    import { authClient } from "./auth-client.js";
+
+    const button = document.querySelector("#accept");
+    const message = document.querySelector("#message");
+    const invitationId = new URL(location.href).searchParams.get("id");
+
+    button.addEventListener("click", async () => {
+      message.textContent = "";
+
+      if (!invitationId) {
+        message.textContent = "The invitation ID is missing.";
+        return;
+      }
+
+      button.disabled = true;
+
+      try {
+        const result = await authClient.organization.acceptInvitation({
+          invitationId,
+        });
+
+        if (result.error) {
+          message.textContent =
+            result.error.message || "Unable to accept the invitation.";
+          button.disabled = false;
+          return;
+        }
+
+        message.textContent = "Invitation accepted.";
+      } catch {
+        message.textContent = "Unable to accept the invitation.";
+        button.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>

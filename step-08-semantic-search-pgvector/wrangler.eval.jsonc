@@ -1,0 +1,26 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "learn-mcp-step-08-eval",
+  "main": "evals/worker.ts",
+  "compatibility_date": "2026-12-02",
+  "workers_dev": false,
+  "ai": {
+    "binding": "AI",
+    "remote": true
+  },
+  "vars": {
+    "POLICY_SIMILARITY_THRESHOLD": "0.65"
+  },
+  "hyperdrive": [
+    {
+      "binding": "HYPERDRIVE",
+      "id": "003802b5f056490fad598e75dc7f9fcd",
+      "remote": true
+    },
+    {
+      "binding": "HYPERDRIVE_ENTERPRISE",
+      "id": "7bd4a9199b354cbdb529c780a2e10f8e",
+      "remote": true
+    }
+  ]
+}

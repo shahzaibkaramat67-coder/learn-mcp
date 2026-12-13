@@ -1,0 +1,140 @@
+{
+  "version": 1,
+  "description": "Synthetic Step 08 retrieval evaluation dataset",
+  "tenants": {
+    "shared": {
+      "orgId": "9iZxwsJT9ulPsIYUJYIp486xRp20sw8Z",
+      "documents": [
+        {
+          "documentId": "eval-shared-discounts-v1",
+          "title": "Evaluation Shared Company Discount Policy",
+          "content": "Standard customers receive a 10 percent discount on eligible orders.\nThe maximum discount for any customer is 15 percent, and discounts above 15 percent are prohibited.\nManagers must approve promotional discounts before they are applied."
+        },
+        {
+          "documentId": "eval-shared-returns-v1",
+          "title": "Evaluation Shared Company Returns Policy",
+          "content": "Customers may return eligible products within 30 calendar days after delivery.\nReturned products must be unused and include their original packaging.\nRefunds are issued to the original payment method after the returned product passes inspection."
+        },
+        {
+          "documentId": "eval-shared-credit-v1",
+          "title": "Evaluation Shared Company Credit Policy",
+          "content": "Approved business customers may purchase on credit with a maximum payment term of 30 days.\nA customer must receive credit approval before placing an order on account.\nOverdue invoices may result in a temporary suspension of additional credit purchases."
+        }
+      ],
+      "questions": [
+        {
+          "id": "shared-01",
+          "query": "What is the maximum discount allowed for a customer?",
+          "expected": {
+            "documentId": "eval-shared-discounts-v1",
+            "line": 1
+          }
+        },
+        {
+          "id": "shared-02",
+          "query": "How much discount does a standard customer receive?",
+          "expected": {
+            "documentId": "eval-shared-discounts-v1",
+            "line": 1
+          }
+        },
+        {
+          "id": "shared-03",
+          "query": "How many days does a customer have to return an eligible product?",
+          "expected": {
+            "documentId": "eval-shared-returns-v1",
+            "line": 1
+          }
+        },
+        {
+          "id": "shared-04",
+          "query": "What condition must returned products satisfy?",
+          "expected": {
+            "documentId": "eval-shared-returns-v1",
+            "line": 1
+          }
+        },
+        {
+          "id": "shared-05",
+          "query": "What is the maximum credit payment term?",
+          "expected": {
+            "documentId": "eval-shared-credit-v1",
+            "line": 1
+          }
+        },
+        {
+          "id": "shared-06",
+          "query": "What is the company's employee vacation policy?",
+          "expected": "abstain"
+        }
+      ]
+    },
+    "enterprise": {
+      "orgId": "bAq7zU11Vw31pw6C0OCZ3ofAYh3SLDp0",
+      "documents": [
+        {
+          "documentId": "eval-enterprise-discounts-v1",
+          "title": "Evaluation Enterprise Company Discount Policy",
+          "content": "Standard customers receive a 5 percent discount on eligible orders.\nThe maximum discount for any customer is 8 percent, and discounts above 8 percent are prohibited.\nManagers must approve promotional discounts before they are applied."
+        },
+        {
+          "documentId": "eval-enterprise-returns-v1",
+          "title": "Evaluation Enterprise Company Returns Policy",
+          "content": "Customers may return eligible products within 45 calendar days after delivery.\nReturned products must be unused and include their original packaging.\nRefunds are issued to the original payment method after the returned product passes inspection."
+        },
+        {
+          "documentId": "eval-enterprise-credit-v1",
+          "title": "Evaluation Enterprise Company Credit Policy",
+          "content": "Approved business customers may purchase on credit with a maximum payment term of 60 days.\nA customer must receive credit approval before placing an order on account.\nOverdue invoices may result in a temporary suspension of additional credit purchases."
+        }
+      ],
+      "questions": [
+        {
+          "id": "enterprise-01",
+          "query": "What is the maximum discount allowed for a customer?",
+          "expected": {
+            "documentId": "eval-enterprise-discounts-v1",
+            "line": 1
+          }
+        },
+        {
+          "id": "enterprise-02",
+          "query": "How much discount does a standard customer receive?",
+          "expected": {
+            "documentId": "eval-enterprise-discounts-v1",
+            "line": 1
+          }
+        },
+        {
+          "id": "enterprise-03",
+          "query": "How many days does a customer have to return an eligible product?",
+          "expected": {
+            "documentId": "eval-enterprise-returns-v1",
+            "line": 1
+          }
+        },
+        {
+          "id": "enterprise-04",
+          "query": "What condition must returned products satisfy?",
+          "expected": {
+            "documentId": "eval-enterprise-returns-v1",
+            "line": 1
+          }
+        },
+        {
+          "id": "enterprise-05",
+          "query": "What is the maximum credit payment term?",
+          "expected": {
+            "documentId": "eval-enterprise-credit-v1",
+            "line": 1
+          }
+        },
+        {
+          "id": "enterprise-06",
+          "query": "What is the company's employee vacation policy?",
+          "expected": "abstain"
+        }
+      ]
+    }
+  }
+}

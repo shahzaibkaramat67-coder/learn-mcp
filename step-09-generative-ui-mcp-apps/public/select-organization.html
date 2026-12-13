@@ -1,0 +1,126 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Select Organization - Learn MCP</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f5;
+      display: grid;
+      place-items: center;
+      min-height: 100vh;
+      margin: 0;
+    }
+
+    main {
+      background: white;
+      padding: 2rem;
+      border-radius: 12px;
+      width: min(400px, calc(100% - 64px));
+      box-shadow: 0 4px 20px #0001;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      margin-top: 12px;
+      border: 0;
+      border-radius: 6px;
+      background: #4f46e5;
+      color: white;
+      cursor: pointer;
+    }
+
+    button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    #message {
+      color: #b91c1c;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Select your organization</h1>
+    <p>Choose which organization you want to use with Learn MCP.</p>
+
+    <div id="organizations">Loading organizations...</div>
+    <p id="message" role="alert"></p>
+  </main>
+
+  <script type="module">
+    import { authClient } from "./auth-client.js";
+
+    const container = document.querySelector("#organizations");
+    const message = document.querySelector("#message");
+
+    async function loadOrganizations() {
+      try {
+        const result = await authClient.organization.list();
+
+        if (result.error) {
+          container.textContent = "Unable to load organizations.";
+          return;
+        }
+
+        const organizations = result.data || [];
+
+        if (organizations.length === 0) {
+          container.textContent = "You do not belong to any organization.";
+          return;
+        }
+
+        container.replaceChildren();
+
+        for (const organization of organizations) {
+          const button = document.createElement("button");
+
+          button.textContent = organization.name;
+
+          button.addEventListener("click", async () => {
+            message.textContent = "";
+            button.disabled = true;
+
+            try {
+              const selected = await authClient.organization.setActive({
+                organizationId: organization.id,
+              });
+
+              if (selected.error) {
+                message.textContent =
+                  selected.error.message || "Unable to select organization.";
+                button.disabled = false;
+                return;
+              }
+
+              const continuation = await authClient.oauth2.continue({
+                postLogin: true,
+              });
+
+              if (continuation.error) {
+                message.textContent =
+                  continuation.error.message || "Unable to continue OAuth.";
+                button.disabled = false;
+              }
+            } catch {
+              message.textContent = "Something went wrong. Please try again.";
+              button.disabled = false;
+            }
+          });
+
+          container.appendChild(button);
+        }
+      } catch {
+        container.textContent = "Unable to load organizations.";
+      }
+    }
+
+    loadOrganizations();
+  </script>
+</body>
+</html>

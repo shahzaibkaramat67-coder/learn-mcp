@@ -1,0 +1,173 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Authentication - Learn MCP</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f5;
+      display: grid;
+      place-items: center;
+      min-height: 100vh;
+      margin: 0;
+    }
+
+    main {
+      background: white;
+      padding: 2rem;
+      border-radius: 12px;
+      width: min(360px, calc(100% - 64px));
+      box-shadow: 0 4px 20px #0001;
+    }
+
+    h1 { margin-top: 0; }
+
+    label {
+      display: block;
+      margin-top: 1rem;
+    }
+
+    input, button {
+      box-sizing: border-box;
+      width: 100%;
+      padding: 12px;
+      margin-top: 6px;
+    }
+
+    button {
+      border: 0;
+      border-radius: 6px;
+      background: #4f46e5;
+      color: white;
+      cursor: pointer;
+      margin-top: 1.25rem;
+    }
+
+    .switch {
+      background: none;
+      color: #4f46e5;
+      margin-top: 12px;
+    }
+
+    #message {
+      color: #b91c1c;
+      overflow-wrap: anywhere;
+    }
+
+    .hidden { display: none; }
+  </style>
+</head>
+
+<body>
+  <main>
+    <section id="login-section">
+      <h1>Sign in</h1>
+      <p>Sign in to continue to Learn MCP.</p>
+
+      <form id="login-form">
+        <label for="login-email">Email</label>
+        <input id="login-email" type="email" required autocomplete="email" />
+
+        <label for="login-password">Password</label>
+        <input id="login-password" type="password" required autocomplete="current-password" />
+
+        <button type="submit">Sign in</button>
+      </form>
+
+      <button type="button" class="switch" id="show-signup">
+        Create a new account
+      </button>
+    </section>
+
+    <section id="signup-section" class="hidden">
+      <h1>Create account</h1>
+      <p>Register to continue to Learn MCP.</p>
+
+      <form id="signup-form">
+        <label for="signup-name">Full name</label>
+        <input id="signup-name" type="text" required autocomplete="name" />
+
+        <label for="signup-email">Email</label>
+        <input id="signup-email" type="email" required autocomplete="email" />
+
+        <label for="signup-password">Password</label>
+        <input id="signup-password" type="password" required minlength="8" autocomplete="new-password" />
+
+        <button type="submit">Create account</button>
+      </form>
+
+      <button type="button" class="switch" id="show-login">
+        Already have an account? Sign in
+      </button>
+    </section>
+
+    <p id="message" role="alert"></p>
+  </main>
+
+  <script type="module">
+    import { authClient } from "./auth-client.js";
+
+    const loginSection = document.querySelector("#login-section");
+    const signupSection = document.querySelector("#signup-section");
+    const message = document.querySelector("#message");
+
+    document.querySelector("#show-signup").addEventListener("click", () => {
+      loginSection.classList.add("hidden");
+      signupSection.classList.remove("hidden");
+      message.textContent = "";
+    });
+
+    document.querySelector("#show-login").addEventListener("click", () => {
+      signupSection.classList.add("hidden");
+      loginSection.classList.remove("hidden");
+      message.textContent = "";
+    });
+
+    document.querySelector("#login-form").addEventListener("submit", async (event) => {
+      event.preventDefault();
+      message.textContent = "";
+
+      try {
+        const result = await authClient.signIn.email({
+          email: document.querySelector("#login-email").value,
+          password: document.querySelector("#login-password").value,
+        });
+
+        if (result.error) {
+          message.textContent = result.error.message || "Sign in failed.";
+        }
+      } catch (error) {
+        message.textContent = error.message || "Something went wrong.";
+      }
+    });
+
+    document.querySelector("#signup-form").addEventListener("submit", async (event) => {
+      event.preventDefault();
+      message.textContent = "";
+
+      try {
+        const result = await authClient.signUp.email({
+          name: document.querySelector("#signup-name").value,
+          email: document.querySelector("#signup-email").value,
+          password: document.querySelector("#signup-password").value,
+        });
+
+        if (result.error) {
+          message.textContent = result.error.message || "Registration failed.";
+          return;
+        }
+
+        message.style.color = "green";
+        message.textContent =
+          "Account created. Check your Wrangler terminal for the email verification URL.";
+      } catch (error) {
+        message.textContent = error.message || "Registration failed.";
+      }
+    });
+  </script>
+</body>
+</html>

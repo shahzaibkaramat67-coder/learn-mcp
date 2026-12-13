@@ -1,0 +1,50 @@
+{
+    "name": "step-09-generative-ui-mcp-apps",
+    "version": "1.0.0",
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "typecheck": "wrangler types --config wrangler.test.jsonc && tsc",
+        "test:unit": "vitest run --config vitest.unit.config.ts",
+        "test": "node test/run-vitest.mjs",
+        "db:migrate": "node --env-file=.dev.vars db/migrate.mjs",
+        "test:tenancy": "node --env-file=.dev.vars --test ./tests/tenancy/rls.integration.mjs",
+        "test:tenancy:enterprise": "node --env-file=.dev.vars --test ./tests/tenancy/enterprise-settings.integration.mjs",
+        "db:migrate:enterprise": "node --env-file=.dev.vars db/migrate.mjs --enterprise",
+        "enterprise:assign": "node --env-file=.dev.vars db/assign-enterprise-tenant.mjs",
+        "eval:retrieval": "node --env-file=.dev.vars evals/run-retrieval.mjs",
+        "build:widget:orders": "cross-env WIDGET_ENTRY=orders-table vite build --config vite.widgets.config.ts",
+        "build:widget:sales": "cross-env WIDGET_ENTRY=sales-chart vite build --config vite.widgets.config.ts",
+        "build:widget:order-form": "cross-env WIDGET_ENTRY=order-form vite build --config vite.widgets.config.ts",
+        "build:widgets": "npm run build:widget:orders && npm run build:widget:sales && npm run build:widget:order-form"
+    },
+    "devDependencies": {
+        "@cloudflare/vitest-plugin": "^1.10.2",
+        "@types/node": "^26.6.11",
+        "@types/react": "^19.2.2",
+        "@types/react-dom": "^19.2.2",
+        "@vitejs/plugin-react": "^6.3.1",
+        "cross-env": "^10.1.0",
+        "typescript": "^7.0.2",
+        "vite": "^8.4.1",
+        "vite-plugin-singlefile": "^2.3.4",
+        "vitest": "^4.1.12",
+        "wrangler": "^4.170.0"
+    },
+    "dependencies": {
+        "@better-auth/cimd": "^1.7.29",
+        "@better-auth/mcp": "^1.7.29",
+        "@better-auth/oauth-provider": "^1.7.29",
+        "@better-auth/sso": "^1.7.29",
+        "@modelcontextprotocol/client": "^2.4.0",
+        "@modelcontextprotocol/ext-apps": "^2.0.4",
+        "@modelcontextprotocol/server": "^2.4.0",
+        "@neondatabase/serverless": "^1.2.2",
+        "agents": "^0.34.1",
+        "better-auth": "^1.7.29",
+        "postgres": "^4.2.0",
+        "react": "^19.2.0",
+        "react-dom": "^19.2.0",
+        "zod": "^4.6.7"
+    }
+}
